@@ -79,15 +79,10 @@ export async function resolveGoverningPolicy({
   };
 }
 
-/** "Defined in the policy 'X' (version 3, published 2026-05-01)." */
+/** "Defined in the policy 'X'." No version or date: the approved ISMS version is frozen and would go stale when the policy is republished. */
 export function governingPolicyText(policy: GoverningPolicyExport): string {
-  const details = [
-    policy.version ? `version ${policy.version}` : null,
-    policy.lastPublishedAt
-      ? `published ${policy.lastPublishedAt}`
-      : 'not yet published',
-  ]
-    .filter(Boolean)
-    .join(', ');
-  return `Defined in the policy '${policy.name}' (${details}).`;
+  if (!policy.lastPublishedAt) {
+    return `Defined in the policy '${policy.name}' (not yet published).`;
+  }
+  return `Defined in the policy '${policy.name}'.`;
 }

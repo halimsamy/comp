@@ -233,7 +233,7 @@ describe('buildInternalAuditSections', () => {
       heading: 'Programme',
       paragraphs: [
         {
-          text: "Defined in the policy 'Internal Audit Procedure' (version 3, published 2026-05-01).",
+          text: "Defined in the policy 'Internal Audit Procedure'.",
         },
       ],
     });
